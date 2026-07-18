@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Thời Gian Biểu Bảng Lật 7 Ngày Của Bông (2026) 🌟</title>
+    <!-- Google Fonts hỗ trợ Tiếng Việt tuyệt đối: Montserrat, Be Vietnam Pro, Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for reward animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            
+            /* Day Theme Colors */
+            --mon-color: #2563EB; /* Blue */
+            --mon-bg: #EFF6FF;
+            --tue-color: #EA580C; /* Orange */
+            --tue-bg: #FFF7ED;
+            --wed-color: #059669; /* Emerald */
+            --wed-bg: #ECFDF5;
+            --thu-color: #7C3AED; /* Violet */
+            --thu-bg: #F5F3FF;
+            --fri-color: #0891B2; /* Cyan */
+            --fri-bg: #ECFEFF;
+            --sat-color: #D97706; /* Amber */
+            --sat-bg: #FFFBEB;
+            --sun-color: #DC2626; /* Red */
+            --sun-bg: #FEF2F2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+            font-size: 16px;
+        }
+
+        /* Top Header Banner */
+        .app-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(255, 107, 107, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: "🌟 🎈 🎨 🏊‍♀️ 🎒 🏆 🍦 🚲";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            font-size: 1.5rem;
+            opacity: 0.2;
+            letter-spacing: 2rem;
+            pointer-events: none;
+        }
+
+        .app-header h1 {
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-size: clamp(1.6rem, 3.8vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            line-height: 1.3;
+        }
+
+        .app-header p {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+            opacity: 0.95;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Control Bar & Day Navigation */
+        .controls-wrapper {
+            max-width: 1200px;
+            margin: -25px auto 20px;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255,255,255,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .view-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .view-mode-btn, .print-btn {
+            background: #F1F5F9;
+            border: 2px solid transparent;
+            padding: 0.65rem 1.3rem;
+            border-radius: 12px;
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-mode-btn:hover, .print-btn:hover {
+            background: #E2E8F0;
+            transform: translateY(-2px);
+        }
+
+        .view-mode-btn.active {
+            background: #1E293B;
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.25);
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .print-btn:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+        }
+
+        .day-tabs {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 850px) {
+            .day-tabs { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 500px) {
+            .day-tabs { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .day-tab {
+            padding: 0.8rem 0.5rem;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            background: #F8FAFC;
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .day-tab span.day-icon {
+            font-size: 1.5rem;
+        }
+
+        .day-tab:hover {
+            transform: translateY(-3px);
+            background: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+
+        .day-tab[data-day="mon"].active { background: var(--mon-bg); color: var(--mon-color); border-color: var(--mon-color); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2); }
+        .day-tab[data-day="tue"].active { background: var(--tue-bg); color: var(--tue-color); border-color: var(--tue-color); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.2); }
+        .day-tab[data-day="wed"].active { background: var(--wed-bg); color: var(--wed-color); border-color: var(--wed-color); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); }
+        .day-tab[data-day="thu"].active { background: var(--thu-bg); color: var(--thu-color); border-color: var(--thu-color); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2); }
+        .day-tab[data-day="fri"].active { background: var(--fri-bg); color: var(--fri-color); border-color: var(--fri-color); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2); }
+        .day-tab[data-day="sat"].active { background: var(--sat-bg); color: var(--sat-color); border-color: var(--sat-color); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2); }
+        .day-tab[data-day="sun"].active { background: var(--sun-bg); color: var(--sun-color); border-color: var(--sun-color); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2); }
+
+        /* Main Container & Day Cards */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .day-card.show {
+            display: block;
+        }
+
+        /* Day Card Headers */
+        .card-header {
+            padding: 1.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 2px solid rgba(0,0,0,0.05);
+        }
+
+        .day-card[data-day="mon"] .card-header { background: var(--mon-bg); color: var(--mon-color); }
+        .day-card[data-day="tue"] .card-header { background: var(--tue-bg); color: var(--tue-color); }
+        .day-card[data-day="wed"] .card-header { background: var(--wed-bg); color: var(--wed-color); }
+        .day-card[data-day="thu"] .card-header { background: var(--thu-bg); color: var(--thu-color); }
+        .day-card[data-day="fri"] .card-header { background: var(--fri-bg); color: var(--fri-color); }
+        .day-card[data-day="sat"] .card-header { background: var(--sat-bg); color: var(--sat-color); }
+        .day-card[data-day="sun"] .card-header { background: var(--sun-bg); color: var(--sun-color); }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-title h2 {
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .header-title .icon-badge {
+            font-size: 2.2rem;
+            background: white;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+
+        /* Progress Bar inside Card */
+        .progress-box {
+            background: white;
+            padding: 0.65rem 1.3rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 230px;
+        }
+
+        .progress-text {
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex-grow: 1;
+            height: 10px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 105px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .day-card[data-day="mon"] .progress-fill { background: var(--mon-color); }
+        .day-card[data-day="tue"] .progress-fill { background: var(--tue-color); }
+        .day-card[data-day="wed"] .progress-fill { background: var(--wed-color); }
+        .day-card[data-day="thu"] .progress-fill { background: var(--thu-color); }
+        .day-card[data-day="fri"] .progress-fill { background: var(--fri-color); }
+        .day-card[data-day="sat"] .progress-fill { background: var(--sat-color); }
+        .day-card[data-day="sun"] .progress-fill { background: var(--sun-color); }
+
+        /* Note Banner */
+        .card-note {
+            padding: 1.1rem 2rem;
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.5;
+        }
+
+        .card-note::before {
+            content: "💡";
+            font-size: 1.3rem;
+        }
+
+        /* Schedule Table */
+        .table-responsive {
+            padding: 1.5rem 2rem;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 600px) {
+            .card-header, .card-note, .table-responsive { padding: 1rem; }
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .schedule-table th {
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            padding: 0.6rem 1rem;
+            text-align: left;
+        }
+
+        .schedule-table th:first-child { text-align: center; width: 85px; }
+        .schedule-table th:nth-child(2) { width: 170px; }
+
+        .schedule-row {
+            background: #FFFFFF;
+            transition: all 0.2s ease;
+            border-radius: 14px;
+        }
+
+        .schedule-row:hover {
+            transform: scale(1.006);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+            background: #F8FAFC;
+        }
+
+        .schedule-row td {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule-row td:first-child {
+            border-left: 1px solid var(--border-color);
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px;
+            text-align: center;
+        }
+
+        .schedule-row td:last-child {
+            border-right: 1px solid var(--border-color);
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+
+        /* Interactive Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            width: 32px;
+            height: 32px;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-checkbox:hover {
+            border-color: #94A3B8;
+            transform: scale(1.1);
+        }
+
+        .custom-checkbox:checked {
+            background: #10B981;
+            border-color: #10B981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            animation: popCheck 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        .custom-checkbox:checked::after {
+            content: "✓";
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        /* Completed Row Style */
+        .schedule-row.completed {
+            background: #F0FDF4 !important;
+            border-color: #BBF7D0;
+            opacity: 0.78;
+        }
+
+        .schedule-row.completed td {
+            border-color: #BBF7D0;
+        }
+
+        .schedule-row.completed .activity-text {
+            text-decoration: line-through;
+            color: #15803D;
+        }
+
+        /* Time Badge */
+        .time-badge {
+            display: inline-block;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: #F1F5F9;
+            color: #334155;
+            white-space: nowrap;
+        }
+
+        .day-card[data-day="mon"] .time-badge { background: #DBEAFE; color: #1E40AF; }
+        .day-card[data-day="tue"] .time-badge { background: #FFEDD5; color: #C2410C; }
+        .day-card[data-day="wed"] .time-badge { background: #D1FAE5; color: #047857; }
+        .day-card[data-day="thu"] .time-badge { background: #EDE9FE; color: #6D28D9; }
+        .day-card[data-day="fri"] .time-badge { background: #CFFAFE; color: #0E7490; }
+        .day-card[data-day="sat"] .time-badge { background: #FEF3C7; color: #B45309; }
+        .day-card[data-day="sun"] .time-badge { background: #FEE2E2; color: #B91C1C; }
+
+        /* Activity Text & Pills */
+        .activity-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.55;
+            color: var(--text-main);
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 0.22rem 0.7rem;
+            border-radius: 6px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .pill-money { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-weight: 800; }
+        .pill-study { background: #E0E7FF; color: #4338CA; border: 1px solid #A5B4FC; }
+        .pill-art { background: #FCE7F3; color: #BE185D; border: 1px solid #FBCFE8; }
+        .pill-eng { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+        .pill-swim { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+
+        /* Print Styling - 7 Days to 7 Pages */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            .app-header, .controls-wrapper {
+                display: none !important;
+            }
+
+            .main-container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .day-card {
+                display: block !important;
+                box-shadow: none !important;
+                border: 2px solid #333 !important;
+                border-radius: 0 !important;
+                margin-bottom: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                width: 100%;
+            }
+
+            .card-header {
+                padding: 1rem !important;
+                border-bottom: 2px solid #333 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .progress-box { display: none !important; }
+
+            .card-note {
+                padding: 0.6rem 1rem !important;
+                font-size: 0.95rem !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .table-responsive { padding: 0.5rem 1rem !important; }
+            .schedule-table { border-spacing: 0 4px !important; }
+            .schedule-row { box-shadow: none !important; }
+            .schedule-row td {
+                padding: 0.6rem 0.5rem !important;
+                border: 1px solid #CCCCCC !important;
+                font-size: 0.95rem !important;
+            }
+
+            .custom-checkbox { width: 24px; height: 24px; border: 2px solid #333; }
+            .time-badge {
+                padding: 0.2rem 0.5rem !important;
+                border: 1px solid #666 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .pill {
+                border: 1px solid #333 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <header class="app-header">
+        <h1>🌟 THỜI GIAN BIỂU BẢNG LẬT 7 NGÀY CỦA BÔNG 🌟</h1>
+        <p>Phiên bản chuẩn hóa V2 (2026) — Kỷ luật tích cực & Linh hoạt phát triển mỗi ngày!</p>
+    </header>
+
+    <!-- Navigation & Control Bar -->
+    <div class="controls-wrapper">
+        <div class="nav-card">
+            <div class="view-actions">
+                <div style="display: flex; gap: 8px;">
+                    <button class="view-mode-btn active" id="btn-tab-mode" onclick="switchMode('tab')">
+                        📱 Chế độ Lật từng trang (Tương tác)
+                    </button>
+                    <button class="view-mode-btn" id="btn-all-mode" onclick="switchMode('all')">
+                        📜 Xem toàn bộ 7 Ngày (Cuộn)
+                    </button>
+                </div>
+                <button class="print-btn" onclick="window.print()">
+                    🖨️ In Bảng Lật 7 Trang (Ctrl + P)
+                </button>
+            </div>
+
+            <!-- Day Selector Tabs -->
+            <div class="day-tabs" id="day-tabs-container">
+                <div class="day-tab active" data-day="mon" onclick="selectDay('mon')">
+                    <span class="day-icon">🏃‍♀️</span>
+                    <span>THỨ 2</span>
+                </div>
+                <div class="day-tab" data-day="tue" onclick="selectDay('tue')">
+                    <span class="day-icon">🎨</span>
+                    <span>THỨ 3</span>
+                </div>
+                <div class="day-tab" data-day="wed" onclick="selectDay('wed')">
+                    <span class="day-icon">🏊‍♀️</span>
+                    <span>THỨ 4</span>
+                </div>
+                <div class="day-tab" data-day="thu" onclick="selectDay('thu')">
+                    <span class="day-icon">🇬🇧</span>
+                    <span>THỨ 5</span>
+                </div>
+                <div class="day-tab" data-day="fri" onclick="selectDay('fri')">
+                    <span class="day-icon">📚</span>
+                    <span>THỨ 6</span>
+                </div>
+                <div class="day-tab" data-day="sat" onclick="selectDay('sat')">
+                    <span class="day-icon">🎈</span>
+                    <span>THỨ 7</span>
+                </div>
+                <div class="day-tab" data-day="sun" onclick="selectDay('sun')">
+                    <span class="day-icon">👨‍👩‍👧‍👦</span>
+                    <span>CHỦ NHẬT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container for 7 Day Cards -->
+    <main class="main-container">
+
+        <!-- THỨ 2 -->
+        <section class="day-card show" data-day="mon">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">🏃‍♀️</div>
+                    <h2>THỨ 2 (Khởi động tuần mới)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-mon">0/17 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-mon"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Hôm nay con được ngủ nướng thêm một chút vì không đi bơi. Chiều nay nhớ đi tắm sớm để kịp học Tiếng Anh nhé!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-mon">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">07:00 - 07:30</span></td>
+                            <td class="activity-text">☀️ Thức dậy, vệ sinh cá nhân, buộc tóc, gấp chăn gối.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">07:30 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & nghỉ ngơi chuẩn bị học bài.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">08:30 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Sáng</span> Hoàn thành bài tập Tiếng Anh trung tâm.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">10:00 - 10:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🧹 **Việc nhà tích lũy:** Làm 1 việc tự chọn (Phơi hoặc rút quần áo) & dọn gọn bàn học.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">10:30 - 12:00</span></td>
+                            <td class="activity-text">🎲 **Chơi tự do:** Đọc truyện, chơi đồ chơi đợi bố mẹ về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">12:15 - 12:45</span></td>
+                            <td class="activity-text">🥗 Ăn trưa, tự dọn bát của mình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">12:45 - 14:30</span></td>
+                            <td class="activity-text">🎒 Ngủ trưa sâu giấc.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">14:30 - 15:30</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Chiều</span> Hoàn thành bài tập mẹ giao.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">15:30 - 15:45</span></td>
+                            <td class="activity-text">🧸 Cất đồ chơi và sách vở gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">15:45 - 16:45</span></td>
+                            <td class="activity-text">🎲 Chơi tự do & đọc truyện.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">16:45 - 17:15</span></td>
+                            <td class="activity-text">🛀 Tắm rửa sạch sẽ *(Tắm sớm để kịp đi học Tiếng Anh)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">17:15 - 17:45</span></td>
+                            <td class="activity-text">🥪 Ăn nhẹ & chuẩn bị sách vở đi **Học Tiếng Anh**.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">17:45 - 19:30</span></td>
+                            <td class="activity-text"><span class="pill pill-eng">🇬🇧 Ngoại ngữ</span> Đi học Tiếng Anh trung tâm.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">19:45 - 20:15</span></td>
+                            <td class="activity-text">🍲 Ăn tối cùng cả nhà sau khi đi học về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">20:15 - 20:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🧹 Phụ trách Quét nhà hoặc phụ mẹ rửa bát.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">20:30 - 21:00</span></td>
+                            <td class="activity-text">🪥 Uống sữa & vệ sinh cá nhân, trò chuyện cùng bố mẹ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'mon')"></td>
+                            <td><span class="time-badge">21:00 / 21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ sớm để mai dậy đi bơi!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THỨ 3 -->
+        <section class="day-card" data-day="tue">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">🎨</div>
+                    <h2>THỨ 3 (Ngày học Vẽ sáng tạo)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-tue">0/23 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-tue"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Sáng nay mình đi bơi sớm cho khỏe người, sau đó về đi học Vẽ nhé!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-tue">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">05:30 - 05:40</span></td>
+                            <td class="activity-text">☀️ Thức dậy & thay đồ chuẩn bị đi bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">05:40 - 05:45</span></td>
+                            <td class="activity-text">🚗 Xuất phát ra bể bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">05:45 - 07:00</span></td>
+                            <td class="activity-text"><span class="pill pill-swim">🏊‍♀️ Thể chất</span> Đi bơi *(Khởi động kỹ trước khi xuống nước)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">07:15 - 08:00</span></td>
+                            <td class="activity-text">🛀 Vệ sinh cá nhân & Tắm gội sau khi đi bơi về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">08:00 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & chuẩn bị họa cụ đi học Vẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">08:30 - 08:40</span></td>
+                            <td class="activity-text">🚗 Xuất phát đi học Vẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">09:00 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-art">🎨 Nghệ thuật</span> Đi **Học Vẽ**.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">10:00 - 10:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🧹 **Việc nhà tích lũy:** Giặt quần áo bằng máy & cất gọn họa cụ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">10:30 - 12:00</span></td>
+                            <td class="activity-text">🎲 **Chơi tự do:** Đọc truyện, chơi tự do đợi bố mẹ về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">12:15 - 12:45</span></td>
+                            <td class="activity-text">🥗 Ăn trưa, tự dọn bát của mình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">12:45 - 14:30</span></td>
+                            <td class="activity-text">😴 Ngủ trưa sâu giấc.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">14:30 - 15:30</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Chiều</span> Hoàn thành bài tập mẹ giao.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">15:30 - 15:45</span></td>
+                            <td class="activity-text">🧸 Cất đồ chơi và sách vở gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">15:45 - 17:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do & đọc truyện.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">17:30 - 18:15</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ (đạp xe/nhảy dây).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">18:15 - 18:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">18:30 - 19:00</span></td>
+                            <td class="activity-text">🍲 Phụ mẹ chuẩn bị cơm tối & chơi tự do.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">19:00 - 19:30</span></td>
+                            <td class="activity-text">🍲 Ăn tối cùng cả nhà.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">19:30 - 19:45</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🍽️ Phụ mẹ rửa bát sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">19:45 - 20:15</span></td>
+                            <td class="activity-text">📺 **Giờ giải trí (30p):** Xem TV *(Nếu đã hoàn thành việc nhà)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">20:15 - 20:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do cùng cả nhà.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">20:30 - 21:00</span></td>
+                            <td class="activity-text">🪥 Uống sữa, vệ sinh cá nhân, chuẩn bị đồ ngày hôm sau.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'tue')"></td>
+                            <td><span class="time-badge">21:00 / 21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THỨ 4 -->
+        <section class="day-card" data-day="wed">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">🏊‍♀️</div>
+                    <h2>THỨ 4 (Ngày bận rộn)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-wed">0/22 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-wed"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Hôm nay vừa bơi sáng vừa học hè chiều, con nhớ ăn đủ chất để nạp năng lượng nhé!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-wed">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">05:30 - 05:40</span></td>
+                            <td class="activity-text">☀️ Thức dậy & thay đồ chuẩn bị đi bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">05:40 - 05:45</span></td>
+                            <td class="activity-text">🚗 Xuất phát ra bể bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">05:45 - 07:00</span></td>
+                            <td class="activity-text"><span class="pill pill-swim">🏊‍♀️ Thể chất</span> Đi bơi *(Khởi động kỹ trước khi xuống nước)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">07:15 - 08:00</span></td>
+                            <td class="activity-text">🛀 Vệ sinh cá nhân & Tắm gội sau khi đi bơi về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">08:00 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & chuẩn bị họa cụ đi học Vẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">08:30 - 08:40</span></td>
+                            <td class="activity-text">🚗 Xuất phát đi học Vẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">09:00 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-art">🎨 Nghệ thuật</span> Đi **Học Vẽ**.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">10:00 - 10:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🧹 **Việc nhà tích lũy:** Đổ rác & thay túi ni-lông + phơi đồ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">10:30 - 12:00</span></td>
+                            <td class="activity-text">🎲 **Chơi tự do:** Đọc truyện, chơi tự do đợi bố mẹ về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">12:15 - 12:45</span></td>
+                            <td class="activity-text">🥗 Ăn trưa, tự dọn bát của mình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">12:45 - 14:30</span></td>
+                            <td class="activity-text">😴 Ngủ trưa sâu giấc.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">14:30 - 15:30</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Chiều</span> Hoàn thành bài tập mẹ giao.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">15:30 - 15:45</span></td>
+                            <td class="activity-text">🧸 Cất đồ chơi và sách vở gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">15:45 - 17:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do & đọc truyện.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">17:30 - 18:15</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ (đạp xe/nhảy dây).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">18:15 - 18:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">18:30 - 19:00</span></td>
+                            <td class="activity-text">🍲 Phụ mẹ chuẩn bị cơm tối & chơi tự do.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">19:00 - 19:30</span></td>
+                            <td class="activity-text">🍲 Ăn tối cùng cả nhà.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">19:30 - 19:45</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🍽️ Phụ mẹ rửa bát sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">19:45 - 20:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do hoặc đọc truyện cùng bố mẹ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">20:30 - 21:00</span></td>
+                            <td class="activity-text">🪥 Uống sữa, vệ sinh cá nhân, chuẩn bị đồ ngày hôm sau.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'wed')"></td>
+                            <td><span class="time-badge">21:00 / 21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THỨ 5 -->
+        <section class="day-card" data-day="thu">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">🇬🇧</div>
+                    <h2>THỨ 5 (Ngày nghệ thuật & Ngoại ngữ)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-thu">0/20 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-thu"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Sáng đi bơi, tối học Tiếng Anh. Lịch hôm nay khá dày, cố lên Bông nhé!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-thu">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">05:30 - 05:40</span></td>
+                            <td class="activity-text">☀️ Thức dậy & thay đồ chuẩn bị đi bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">05:40 - 05:45</span></td>
+                            <td class="activity-text">🚗 Xuất phát ra bể bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">05:45 - 07:00</span></td>
+                            <td class="activity-text"><span class="pill pill-swim">🏊‍♀️ Thể chất</span> Đi bơi *(Khởi động kỹ trước khi xuống nước)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">07:15 - 08:00</span></td>
+                            <td class="activity-text">🛀 Vệ sinh cá nhân & Tắm gội sau khi đi bơi về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">08:00 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & nghỉ ngơi chuẩn bị học bài.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">08:30 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Sáng</span> Hoàn thành bài tập Tiếng Anh trung tâm.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">10:00 - 10:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🧹 **Việc nhà tích lũy:** Làm 1 việc tự chọn & cất gọn bàn học.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">10:30 - 12:00</span></td>
+                            <td class="activity-text">🎲 **Chơi tự do:** Đọc truyện, chơi tự do đợi bố mẹ về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">12:15 - 12:45</span></td>
+                            <td class="activity-text">🥗 Ăn trưa, tự dọn bát của mình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">12:45 - 14:30</span></td>
+                            <td class="activity-text">🎒 Ngủ trưa *(Rất cần thiết để tối có sức học)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">14:30 - 15:30</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Chiều</span> Hoàn thành bài tập mẹ giao.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">15:30 - 15:45</span></td>
+                            <td class="activity-text">🧸 Cất đồ chơi và sách vở gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">15:45 - 17:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do & đọc truyện.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">17:30 - 18:15</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ (đạp xe/nhảy dây).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">18:15 - 18:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">18:30 - 19:00</span></td>
+                            <td class="activity-text">🍲 Ăn tối sớm cùng bố mẹ & chuẩn bị sách vở đi học Tiếng Anh.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">19:00 - 19:15</span></td>
+                            <td class="activity-text">🍽️ Phụ mẹ dọn bàn ăn gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">19:20 - 21:00</span></td>
+                            <td class="activity-text"><span class="pill pill-eng">🇬🇧 Ngoại ngữ</span> Đi học Tiếng Anh trung tâm.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">21:15 - 21:30</span></td>
+                            <td class="activity-text">🪥 Uống sữa, vệ sinh cá nhân, cất sách vở cho ngày hôm sau.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'thu')"></td>
+                            <td><span class="time-badge">21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THỨ 6 -->
+        <section class="day-card" data-day="fri">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">📚</div>
+                    <h2>THỨ 6 (Ngày cuối tuần sắp đến)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-fri">0/15 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-fri"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Cố gắng hoàn thành tốt nhiệm vụ để đón một cuối tuần thảnh thơi con nhé.
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-fri">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">05:30 - 05:40</span></td>
+                            <td class="activity-text">☀️ Thức dậy & thay đồ chuẩn bị đi bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">05:40 - 05:45</span></td>
+                            <td class="activity-text">🚗 Xuất phát ra bể bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">05:45 - 07:00</span></td>
+                            <td class="activity-text"><span class="pill pill-swim">🏊‍♀️ Thể chất</span> Đi bơi *(Khởi động kỹ trước khi xuống nước)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">07:15 - 08:00</span></td>
+                            <td class="activity-text">🛀 Vệ sinh cá nhân & Tắm gội sau khi đi bơi về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">08:00 - 08:15</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & chuẩn bị đồ dùng đi học.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">08:15 - 17:30</span></td>
+                            <td class="activity-text"><span class="pill pill-study">🎯 Học thêm</span> Đi **học hè lớp Thầy Toàn** *(Ăn trưa, ngủ trưa theo lịch của Thầy)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">17:30 - 18:15</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ sau giờ học (đạp xe/nhảy dây).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">18:15 - 18:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">18:30 - 19:00</span></td>
+                            <td class="activity-text">🍲 Phụ mẹ chuẩn bị bữa tối & chơi tự do.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">19:00 - 19:30</span></td>
+                            <td class="activity-text">🍲 Ăn tối cùng gia đình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">19:30 - 19:45</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🍽️ Phụ mẹ rửa bát sạch sẽ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">19:45 - 20:15</span></td>
+                            <td class="activity-text">📺 **Giờ giải trí (30p):** Xem TV *(Nếu đã hoàn thành việc nhà)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">20:15 - 20:30</span></td>
+                            <td class="activity-text">🎲 Chơi tự do cùng bố mẹ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">20:30 - 21:00</span></td>
+                            <td class="activity-text">🪥 Uống sữa, vệ sinh cá nhân, trò chuyện cùng bố mẹ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'fri')"></td>
+                            <td><span class="time-badge">21:00 / 21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THỨ 7 -->
+        <section class="day-card" data-day="sat">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">🎈</div>
+                    <h2>THỨ 7 (Thứ bảy vui vẻ)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-sat">0/17 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-sat"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Sáng nay bơi xong, hoàn thành bài tập buổi sáng là con có thể tự do vui chơi trọn vẹn cuối tuần rồi!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-sat">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">05:30 - 05:40</span></td>
+                            <td class="activity-text">☀️ Thức dậy & thay đồ chuẩn bị đi bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">05:40 - 05:45</span></td>
+                            <td class="activity-text">🚗 Xuất phát ra bể bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">05:45 - 07:00</span></td>
+                            <td class="activity-text"><span class="pill pill-swim">🏊‍♀️ Thể chất</span> Đi bơi buổi cuối trong tuần.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">07:15 - 08:00</span></td>
+                            <td class="activity-text">🛀 Vệ sinh cá nhân & Tắm gội sau bơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">08:00 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng & nghỉ ngơi chuẩn bị học bài.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">08:30 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-study">Tự rèn luyện Sáng</span> Hoàn thành bài tập mẹ giao + đọc sách.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">10:00 - 10:30</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 👫 **Việc nhà tích lũy:** Phơi/rút quần áo cùng em Lu (Teamwork) & dọn bàn học.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">10:30 - 12:00</span></td>
+                            <td class="activity-text">🎲 **Chơi tự do:** Chơi tự do cùng em Lu đợi bố mẹ về.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">12:15 - 12:45</span></td>
+                            <td class="activity-text">🥗 Ăn trưa & tự dọn bát của mình *(Đã đồng bộ mốc T2-T5)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">12:45 - 14:30</span></td>
+                            <td class="activity-text">😴 Ngủ trưa sâu giấc *(Đã đồng bộ mốc T2-T5)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">14:30 - 15:00</span></td>
+                            <td class="activity-text">📺 **Giờ giải trí (30p):** Xem TV *(Thưởng sau khi ngủ trưa dậy)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">15:00 - 17:30</span></td>
+                            <td class="activity-text">🎉 Chơi tự do cuối tuần *(Hoàn toàn không có bài tập chiều!)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">17:30 - 18:15</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ (đạp xe/nhảy dây).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">18:15 - 18:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ chuẩn bị đi chơi.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">18:30 - 21:30</span></td>
+                            <td class="activity-text">🎉 Đi chơi cuối tuần cùng cả gia đình (Đi ăn, siêu thị, nhà sách, công viên...).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">21:30 - 21:45</span></td>
+                            <td class="activity-text">🪥 Vệ sinh cá nhân, chuẩn bị đi ngủ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sat')"></td>
+                            <td><span class="time-badge">21:45 - 22:00</span></td>
+                            <td class="activity-text">😴 Đi ngủ.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CHỦ NHẬT -->
+        <section class="day-card" data-day="sun">
+            <div class="card-header">
+                <div class="header-title">
+                    <div class="icon-badge">👨‍👩‍👧‍👦</div>
+                    <h2>CHỦ NHẬT (Ngày gia đình)</h2>
+                </div>
+                <div class="progress-box">
+                    <span class="progress-text" id="text-progress-sun">0/16 hoàn thành</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-progress-sun"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-note">
+                Hôm nay con không có lịch học nào. Hãy nạp năng lượng để sẵn sàng cho tuần mới tràn đầy niềm vui!
+            </div>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Check ✅</th>
+                            <th>Khung Giờ</th>
+                            <th>Hoạt Động Nhiệm Vụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-sun">
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">07:30 - 08:00</span></td>
+                            <td class="activity-text">☀️ Ngủ nướng một chút. Thức dậy, vệ sinh cá nhân, gấp chăn gối.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">08:00 - 08:30</span></td>
+                            <td class="activity-text">🍳 Ăn sáng cùng cả nhà.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">08:30 - 10:00</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+10.000đ</span> 🧹 Cùng bố mẹ dọn dẹp toàn bộ nhà cửa gọn gàng.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">10:00 - 11:30</span></td>
+                            <td class="activity-text">🎉 Chơi tự do & thư giãn cuối tuần cùng cả nhà.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">11:30 - 12:15</span></td>
+                            <td class="activity-text">🥗 Ăn trưa cùng gia đình, tự dọn bát của mình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">12:15 - 14:30</span></td>
+                            <td class="activity-text">😴 Ngủ trưa *(Nghỉ ngơi hơn 2 tiếng để phục hồi sức khỏe)*.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">14:30 - 15:45</span></td>
+                            <td class="activity-text">🎉 Chơi tự do & chuẩn bị sách vở, đồ dùng, đồng phục cho Thứ 2.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">15:45 - 16:00</span></td>
+                            <td class="activity-text">🧸 Cất gọn đồ chơi và sách vở.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">16:00 - 17:00</span></td>
+                            <td class="activity-text">🚴‍♀️ Vận động thể thao nhẹ (đạp xe/nhảy dây/đi dạo cùng gia đình).</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">17:00 - 17:30</span></td>
+                            <td class="activity-text">🛀 Tự đi tắm rửa sạch sẽ & phụ mẹ chuẩn bị bữa tối.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">17:45 - 18:15</span></td>
+                            <td class="activity-text">🍲 Ăn tối cùng cả gia đình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">18:15 - 18:45</span></td>
+                            <td class="activity-text"><span class="pill pill-money">+3.000đ/việc</span> 🍽️ Phụ mẹ rửa bát & chuẩn bị tiệc nhẹ cho buổi họp gia đình.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">18:45 - 19:45</span></td>
+                            <td class="activity-text">🎲 **Họp gia đình & tổng kết, liên hoan:** Tuyên dương & thưởng tiền tích lũy tuần.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">19:45 - 20:30</span></td>
+                            <td class="activity-text">📖 Chơi tự do hoặc đọc truyện cùng bố mẹ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">20:30 - 21:00</span></td>
+                            <td class="activity-text">🪥 Vệ sinh cá nhân, chuẩn bị đi ngủ.</td>
+                        </tr>
+                        <tr class="schedule-row">
+                            <td><input type="checkbox" class="custom-checkbox" onchange="toggleRow(this, 'sun')"></td>
+                            <td><span class="time-badge">21:00 / 21:30</span></td>
+                            <td class="activity-text">😴 Đi ngủ sớm chuẩn bị cho tuần mới tràn đầy năng lượng.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let currentMode = 'tab';
+        let activeDay = 'mon';
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabBtn = document.getElementById('btn-tab-mode');
+            const allBtn = document.getElementById('btn-all-mode');
+            const tabsContainer = document.getElementById('day-tabs-container');
+            const allCards = document.querySelectorAll('.day-card');
+
+            if (mode === 'tab') {
+                tabBtn.classList.add('active');
+                allBtn.classList.remove('active');
+                tabsContainer.style.display = 'grid';
+                selectDay(activeDay);
+            } else {
+                allBtn.classList.add('active');
+                tabBtn.classList.remove('active');
+                tabsContainer.style.display = 'none';
+                allCards.forEach(card => {
+                    card.classList.add('show');
+                });
+            }
+        }
+
+        function selectDay(day) {
+            if (currentMode !== 'tab') return;
+            activeDay = day;
+
+            document.querySelectorAll('.day-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.getAttribute('data-day') === day);
+            });
+
+            document.querySelectorAll('.day-card').forEach(card => {
+                if (card.getAttribute('data-day') === day) {
+                    card.classList.add('show');
+                } else {
+                    card.classList.remove('show');
+                }
+            });
+        }
+
+        function toggleRow(checkbox, day) {
+            const row = checkbox.closest('.schedule-row');
+            if (checkbox.checked) {
+                row.classList.add('completed');
+                if (typeof confetti === 'function') {
+                    const rect = checkbox.getBoundingClientRect();
+                    confetti({
+                        particleCount: 25,
+                        spread: 60,
+                        origin: {
+                            x: (rect.left + rect.width / 2) / window.innerWidth,
+                            y: (rect.top + rect.height / 2) / window.innerHeight
+                        },
+                        colors: ['#10B981', '#3B82F6', '#F59E0B', '#EF4444']
+                    });
+                }
+            } else {
+                row.classList.remove('completed');
+            }
+            updateProgress(day);
+        }
+
+        function updateProgress(day) {
+            const tbody = document.getElementById(`tbody-${day}`);
+            const total = tbody.querySelectorAll('.schedule-row').length;
+            const checked = tbody.querySelectorAll('.custom-checkbox:checked').length;
+            
+            const textEl = document.getElementById(`text-progress-${day}`);
+            const fillEl = document.getElementById(`fill-progress-${day}`);
+
+            textEl.innerText = `${checked}/${total} hoàn thành` + (checked === total && total > 0 ? ' 🏆 ĐÃ XONG!' : '');
+            const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
+            fillEl.style.width = `${percentage}%`;
+
+            if (checked === total && total > 0 && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
